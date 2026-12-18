@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Pod Point integration, created from the Gladys JavaScript template.
+- Pod Point cloud integration: one device per charging station, with the "Allow charging" switch and the "Vehicle plugged in" and "Charging" sensors.
+- Scene triggers "Charge started" and "Charge stopped", scene actions "Charge now" and "Follow the charge schedule", and the "Pod Point stations" dashboard widget.
+- "Test the connection" button in the Configuration screen; the connection status reports an unreachable account.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, weather example and their tests, manifest entries and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-pod-point/commits/main

@@ -3,177 +3,292 @@
   "type": "device",
   "name": "Pod Point",
   "description": {
-    "en": "Pod Point charging stations: status, charge scheduling, enable or disable the charger",
-    "fr": "Intégration Pod Point pour Gladys Assistant.",
-    "de": "Pod Point-Integration für Gladys Assistant.",
-    "es": "Integración de Pod Point para Gladys Assistant."
+    "en": "Pod Point EV chargers: status, charge now or follow the schedule",
+    "fr": "Bornes Pod Point : état, charge immédiate ou selon la programmation",
+    "de": "Pod Point-Ladestationen: Status, sofort laden oder Zeitplan befolgen",
+    "es": "Cargadores Pod Point: estado, carga inmediata o según programación"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-pod-point:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-pod-point/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your Pod Point app account. Two-step (SMS) login is not supported.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte de l'application Pod Point. La double authentification par SMS n'est pas prise en charge.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres Pod-Point-App-Kontos an. Die Zwei-Faktor-Anmeldung per SMS wird nicht unterstützt.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta de la aplicación Pod Point. El inicio de sesión en dos pasos por SMS no es compatible."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://pod-point.com/",
+          "label": {
+            "en": "Pod Point",
+            "fr": "Pod Point",
+            "de": "Pod Point",
+            "es": "Pod Point"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.com",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Pod Point cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Pod Point, en secondes (une minute minimum).",
+        "de": "Wie oft die Pod-Point-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube de Pod Point, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "charge_started",
+      "label": {
+        "en": "Charge started",
+        "fr": "Charge démarrée",
+        "de": "Ladevorgang gestartet",
+        "es": "Carga iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A vehicle started charging on a Pod Point station.",
+        "fr": "Un véhicule a commencé à charger sur une borne Pod Point.",
+        "de": "Ein Fahrzeug hat an einer Pod-Point-Station zu laden begonnen.",
+        "es": "Un vehículo empezó a cargar en un cargador Pod Point."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Charging station",
+            "fr": "Borne de recharge",
+            "de": "Ladestation",
+            "es": "Cargador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "pod",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Charging station name",
+            "fr": "Nom de la borne",
+            "de": "Name der Ladestation",
+            "es": "Nombre del cargador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "charge_stopped",
+      "label": {
+        "en": "Charge stopped",
+        "fr": "Charge terminée",
+        "de": "Ladevorgang beendet",
+        "es": "Carga detenida"
+      },
+      "description": {
+        "en": "A vehicle stopped charging on a Pod Point station.",
+        "fr": "Un véhicule a arrêté de charger sur une borne Pod Point.",
+        "de": "Ein Fahrzeug hat an einer Pod-Point-Station aufgehört zu laden.",
+        "es": "Un vehículo dejó de cargar en un cargador Pod Point."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Charging station",
+            "fr": "Borne de recharge",
+            "de": "Ladestation",
+            "es": "Cargador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "pod",
+          "type": "string",
+          "label": {
+            "en": "Charging station name",
+            "fr": "Nom de la borne",
+            "de": "Name der Ladestation",
+            "es": "Nombre del cargador"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "charge_now",
+      "label": {
+        "en": "Charge now",
+        "fr": "Charger maintenant",
+        "de": "Jetzt laden",
+        "es": "Cargar ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Lift the charge schedules so the vehicle can charge now.",
+        "fr": "Lève la programmation pour que le véhicule charge maintenant.",
+        "de": "Hebt den Zeitplan auf, damit das Fahrzeug jetzt laden kann.",
+        "es": "Levanta la programación para que el vehículo cargue ahora."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Charging station",
+            "fr": "Borne de recharge",
+            "de": "Ladestation",
+            "es": "Cargador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "allowed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Charging allowed",
+            "fr": "Charge autorisée",
+            "de": "Laden erlaubt",
+            "es": "Carga permitida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_charge_now",
+      "label": {
+        "en": "Follow the charge schedule",
+        "fr": "Suivre la programmation de charge",
+        "de": "Ladezeitplan befolgen",
+        "es": "Seguir la programación de carga"
+      },
+      "description": {
+        "en": "Activate the charge schedules again: the charge follows its time windows.",
+        "fr": "Réactive la programmation : la charge suit ses plages horaires.",
+        "de": "Aktiviert den Zeitplan wieder: Das Laden folgt seinen Zeitfenstern.",
+        "es": "Reactiva la programación: la carga sigue sus franjas horarias."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Charging station",
+            "fr": "Borne de recharge",
+            "de": "Ladestation",
+            "es": "Cargador"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "allowed",
+          "type": "boolean",
+          "label": {
+            "en": "Charging allowed",
+            "fr": "Charge autorisée",
+            "de": "Laden erlaubt",
+            "es": "Carga permitida"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pods_status",
+      "label": {
+        "en": "Pod Point stations",
+        "fr": "Bornes Pod Point",
+        "de": "Pod-Point-Stationen",
+        "es": "Cargadores Pod Point"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Status of each charging station, with buttons to charge now or follow the schedule.",
+        "fr": "État de chaque borne, avec des boutons pour charger maintenant ou suivre la programmation.",
+        "de": "Status jeder Ladestation, mit Schaltflächen zum sofortigen Laden oder Zeitplan.",
+        "es": "Estado de cada cargador, con botones para cargar ahora o seguir la programación."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["GB"]
 }
