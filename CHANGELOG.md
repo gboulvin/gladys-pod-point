@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - Pod Point cloud integration: one device per charging station, with the "Allow charging" switch and the "Vehicle plugged in" and "Charging" sensors.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather example and their tests, manifest entries and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-pod-point/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-pod-point/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-pod-point/releases/tag/v1.1.0
