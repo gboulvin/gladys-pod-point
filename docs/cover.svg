@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#0e6b6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- charging station -->
+  <rect x="120" y="110" width="170" height="300" rx="34" fill="#ffffff"/>
+  <rect x="148" y="140" width="114" height="80" rx="14" fill="#0b2a4a"/>
+  <path d="M212 150 L178 196 H202 L194 214 L232 166 H208 Z" fill="#3ddc97"/>
+  <circle cx="205" cy="270" r="22" fill="#e5eef5"/>
+  <circle cx="205" cy="270" r="9" fill="#0b2a4a"/>
+  <rect x="150" y="410" width="110" height="26" rx="6" fill="#d3dee8"/>
+  <!-- cable -->
+  <path d="M290 270 C360 270 330 400 420 400" fill="none" stroke="#3ddc97" stroke-width="12" stroke-linecap="round"/>
+  <!-- car -->
+  <path d="M410 400 V350 Q410 330 432 326 L470 300 Q490 284 520 284 H600 Q630 284 650 304 L684 326 Q710 332 710 360 V400 Z" fill="#ffffff"/>
+  <circle cx="480" cy="404" r="30" fill="#0b2a4a" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="640" cy="404" r="30" fill="#0b2a4a" stroke="#ffffff" stroke-width="8"/>
+  <!-- title -->
+  <text x="400" y="70" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#9fd8d0" text-anchor="middle" letter-spacing="2">GLADYS ASSISTANT</text>
+  <text x="400" y="500" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Pod Point</text>
+</svg>

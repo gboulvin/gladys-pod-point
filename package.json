@@ -2,7 +2,7 @@
   "name": "gladys-pod-point",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Pod Point EV charging stations for Gladys Assistant (external integration).",
   "type": "module",
   "main": "index.js",
   "scripts": {
