@@ -12,6 +12,10 @@
 
 export const API_BASE_URL = 'https://mobile-api.pod-point.com/api3/v5';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this deadline.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 // Pod statuses (`statuses[0].key_name`) where a vehicle is plugged in.
 const PLUGGED_STATUSES = new Set([
   'pending',
@@ -60,6 +64,7 @@ export function createPodPointClient({ email, password, fetchImpl = fetch }) {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new PodPointError(`Pod Point answered HTTP ${response.status}`, response.status);
