@@ -84,3 +84,16 @@ test('setSchedulesActive PUTs the schedules of the pod', async () => {
   assert.ok(put.url.endsWith('/pods/9/charge-schedules'));
   assert.deepEqual(JSON.parse(put.init.body).data[0].status, { is_active: false });
 });
+
+test('every request to Pod Point carries a deadline', async () => {
+  const signals = [];
+  const fetchImpl = async (url, init) => {
+    signals.push(init.signal);
+    if (url.endsWith('/auth')) return json({ access_token: 'tok', user_id: 42 });
+    return json({ pods: [] });
+  };
+  const client = createPodPointClient({ email: 'a@b.c', password: 'pw', fetchImpl });
+  await client.listPods();
+  assert.equal(signals.length, 2);
+  for (const signal of signals) assert.ok(signal instanceof AbortSignal);
+});
