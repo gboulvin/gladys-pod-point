@@ -1,6 +1,6 @@
 {
   "name": "gladys-pod-point",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Pod Point EV charging stations for Gladys Assistant (external integration).",
   "type": "module",
